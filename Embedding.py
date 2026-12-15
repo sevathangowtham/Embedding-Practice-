@@ -142,7 +142,7 @@ def train_step(cur_id, next_id):
         for j in range(V):
             W[k][j] -= LR * dW[k][j]          # new = old - LR x slope
     for j in range(V):
-        b[j] -= LR * db[j]
+        b[j] -= LR * db[j] 
     for k in range(D):
         E[cur_id][k] -= LR * dx[k]            # only the row that was used
 
@@ -193,3 +193,25 @@ print("\nSUCCESS CHECKS")
 print("  loss below ln(V)     :", "PASS" if final_loss < math.log(V) else "FAIL")
 print("  cat closer to dog    :", "PASS" if sim_cat_dog > sim_cat_car else "FAIL")
  
+ # ------------------- ATTENTION ------------------------------------------------------------
+ #what is Attention , it's nothing but with the help of surrounding word it will understand the meaning like how our brine is doning even if the word is same meaning for othere's the same our llm can understand that from the souranded word aswell 
+ 
+# will have look at the attention with normal python code.
+import math
+def soft_max(scor):
+    m = max(scor)
+    exp = []
+    for s in scor:
+        exp.append(s)
+    total = sum(exp)
+    prob = []
+    for e in exp:
+        prob.append(e / total)
+    return prob
+
+def attention_of_word(i , cards):
+    score = []
+    for other in cards:
+        score.append(dot(cards[i],other))
+    weight = soft_max(score)
+    
