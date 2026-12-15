@@ -14,12 +14,12 @@ small glance about word embedding.
 
 
 # what job word embedding exactly do:
-
+```
 inpute sentence 
       Tokenizer : convert text into token id 
       embedding : convert the each token id into vector number
       Transformer -> Attention . Feed Foward -> process the vector
       output layer : predict the score for next token
+```
  for my understanding keep in a mind : embedding does not understadn complete sentence itself. it provide initial learned reprerention.
 
- 
